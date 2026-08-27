@@ -1,0 +1,23 @@
+{
+  // Standalone configuration. Building and testing require the DSH runtime
+  // packages to resolve: either vendor this directory into a DeepSeek Harness
+  // checkout (packages/llm/llm-fallback) or npm-install the peer packages
+  // once the harness publishes them. See README "Installation".
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "declaration": true,
+    "declarationMap": true,
+    "composite": true,
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": ["src"]
+}
