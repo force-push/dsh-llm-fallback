@@ -69,3 +69,4 @@ harness 包发布后，`npm install dsh-llm-fallback` 即可替代 vendored 方�
 - **不检查上下文容量。** 小于会话的回退模型将在上下文上失败；请有意地与 compaction 组合。
 - **Agent 回合是治愈边界**——直接消费 `ctx.llm.stream()` 的调用方只有一次尝试，与 `dsh-llm-retry` 一致。
 - **治愈会掩盖配置错误。** 错误的 effort 表或端点会表现为被治愈掉的失败；持久化事件就是审计线索。
+- **治愈需要已有路由。** 链监视的是模型*请求*；未配置 provider/model 的 agent 会更早失败——在系统提示词组装或分发阶段——那时还没有任何可供治愈的请求。此类 agent 应从部署的 `agent-default-model` 取默认路由，或在挂载组合中显式固定路由。

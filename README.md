@@ -96,3 +96,8 @@ route that is not currently registered are skipped at heal time.
   consumers are single-attempt, matching `dsh-llm-retry`.
 - **Healing masks misconfiguration.** A bad effort map or endpoint surfaces as
   a healed-away failure; the durable events are the audit trail.
+- **Healing needs a route.** The chain watches model *requests*; an agent
+  mounted with no provider/model fails earlier — at system-prompt assembly or
+  dispatch — before any request exists to heal. Seed such agents from the
+  deployment `agent-default-model` or pin their route in the mounting
+  composition.
